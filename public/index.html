@@ -168,10 +168,8 @@ footer{background:var(--night);color:#e6e8e0;padding:44px max(5vw,18px)}footer .
 
 <script>
 {
-/* DATOS QUE SE EDITAN
-   ocupadas: noches ya arrendadas por cabaña, [primera noche, día de salida], ej. "Los Robles":[["2027-02-10","2027-02-15"]].
-   alDia: poner true cuando el calendario tenga cargadas todas las reservas reales. */
-const WA='56956083158', alDia=false, ocupadas={"Los Robles":[],"Los Notros":[],"El Arrayán":[]};
+/* Las fechas ocupadas se marcan en /admin y llegan desde /api/ocupadas. Mientras no lleguen, el calendario dice que la disponibilidad está por confirmar */
+const WA='56956083158';let alDia=false,ocupadas={"Los Robles":[],"Los Notros":[],"El Arrayán":[]};
 
 const $=i=>document.getElementById(i),two=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
@@ -279,5 +277,7 @@ v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefau
 const ojo=new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!quieto)va()},{threshold:.5});ojo.observe(v)}
 const parte=d=>{if(d?.v){ficha(d.tab||0);mes=d.mes;a=d.a;b=d.b;ids.forEach((i,k)=>$(i).value=d.v[k]??'')}pinta();if(d?.v&&a&&!b)abre(true)};
 pinta();window.claude?.hot?.ready?.(parte);
+fetch('/api/ocupadas').then(r=>r.ok?r.json():null).then(d=>{if(!d?.ocupadas)return;ocupadas=d.ocupadas;alDia=!!d.alDia;
+  if(a&&(!libre(a)||(b&&cruza(a,b)))){a=b='';$('err').textContent='Esas fechas se acaban de ocupar. Elige otras.'}pinta()}).catch(()=>{});
 }
 </script></body></html>
