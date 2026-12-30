@@ -2,5 +2,7 @@
   // Sitio estático: Cloudflare publica todo lo que está en la carpeta public
   "name": "finisterre",
   "compatibility_date": "2026-12-01",
+  // Mantiene activa la dirección finisterre.volaved02.workers.dev
+  "workers_dev": true,
   "assets": { "directory": "./public" }
 }
