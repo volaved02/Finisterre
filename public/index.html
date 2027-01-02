@@ -58,10 +58,10 @@ html{scroll-padding-top:86px}h2{font:400 clamp(40px,5.4vw,60px)/1.08 Damion,curs
 .tabs button{flex:0 1 auto;min-height:52px;padding:10px 26px;border:0;border-radius:4px 4px 0 0;background:#d5d8d3;color:var(--ink);font:600 25px/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer}
 .tabs button:hover{background:#c5c9cf}.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--slate);color:#fff}
 .pan{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:0 clamp(24px,3.5vw,44px);padding-top:22px;align-items:start}
-/* Carrusel: una foto a la vez. Todas llenan el cuadro; al tocarlas se ven enteras */
+/* Carrusel: una foto a la vez. Las verticales van enteras, con los lados en blanco */
 .marco{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 3px 14px #1d211c2e}
 .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pista::-webkit-scrollbar{display:none}
-.pista button{flex:0 0 100%;display:block;padding:0;border:0;background:#2a2f29 center/cover;aspect-ratio:4/3;cursor:zoom-in;scroll-snap-align:start;scroll-snap-stop:always}.pista img{display:block;width:100%;height:100%;object-fit:cover}
+.pista button{flex:0 0 100%;display:block;padding:0;border:0;background:#2a2f29 center/cover;aspect-ratio:4/3;cursor:zoom-in;scroll-snap-align:start;scroll-snap-stop:always}.pista img{display:block;width:100%;height:100%;object-fit:cover}.pista .ver-t{background:#fff}.pista .ver-t img{width:auto;margin:auto;border-radius:28px}.marco .flecha{box-shadow:0 1px 8px #0004}
 .flecha{position:absolute;top:calc(50% - 23px);width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#ffffffb3;color:#16190f;cursor:pointer}.flecha:hover{background:#fff}.flecha svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ant{left:18px}#sig{right:18px}
 .puntos{position:absolute;inset:auto 0 14px;display:flex;justify-content:center;gap:8px;pointer-events:none}.puntos i{width:7px;height:7px;border-radius:50%;background:#ffffff8c;box-shadow:0 0 3px #0008}.puntos .on{background:#fff;transform:scale(1.35)}
 .pie{padding:12px 2px 0;color:var(--soft);max-width:none}
@@ -220,23 +220,23 @@ $('dias').addEventListener('mouseleave',()=>$('dias').querySelectorAll('.pre').f
 for(const i of ids)$(i).addEventListener('input',enlaces);
 $('cabana-sel').addEventListener('change',()=>{if(a&&(!libre(a)||(b&&cruza(a,b)))){a=b='';$('err').textContent='Esas fechas están ocupadas en esta cabaña. Elige otras.'}pinta()});
 
-/* FICHAS: textos y fotos de cada cabaña. f = fotos en orden; cada una: [archivo en fotos/, pie de foto, si es vertical, qué altura mostrar (0 arriba, 100 abajo)] */
+/* FICHAS: textos y fotos de cada cabaña. f = fotos en orden; cada una: [archivo en fotos/, pie de foto, 1 si es vertical] */
 const CAB=[
  {n:'Los Robles',r:'Dos dormitorios, cocina equipada y estufa.',t:'Un ambiente amplio de madera, con ventanal hacia la terraza.',l:['Dormitorio matrimonial','Segundo dormitorio con camarote y cama de una plaza','Cocina equipada y comedor de madera maciza','Living con estufa','Baño con ducha','Terraza con mesa y asientos'],
   f:[['robles-estar','Cocina, comedor y estar'],['robles-living','Living con vista a la terraza'],
-     ['robles-dormitorio','Dormitorio matrimonial',78],['robles-camarote','Camarote en el segundo dormitorio'],['robles-cama','Cama de una plaza junto a la ventana',62],
-     ['robles-comedor','Comedor de madera maciza',72],['robles-cocina','Cocina con vista al bosque'],['robles-bano','Baño con ducha',55]]},
+     ['robles-dormitorio','Dormitorio matrimonial',1],['robles-camarote','Camarote en el segundo dormitorio'],['robles-cama','Cama de una plaza junto a la ventana',1],
+     ['robles-comedor','Comedor de madera maciza',1],['robles-cocina','Cocina con vista al bosque'],['robles-bano','Baño con ducha',1]]},
  {n:'Los Notros',r:'Tinaja a leña, cocina equipada y terraza en el bosque.',t:'Metida en el bosque, con un gran ventanal que mira a la tinaja.',l:['Dormitorio con cama doble','Cama de una plaza junto a la ventana','Cocina equipada y comedor de madera maciza','Living con ventanal y estufa','Tinaja a leña en la terraza','Terraza con mesa y hamaca entre los árboles'],
-  f:[['notros-tinaja','Tinaja junto a la cabaña'],['notros-living','Living con vista a la tinaja',45],['notros-dormitorio','Dormitorio con cama doble'],['notros-cama','Cama de una plaza con vista a la tinaja'],['notros-cocina','Cocina y comedor'],['notros-comedor','Comedor de madera maciza',72],['notros-mesa','Terraza con mesa'],['notros-ventanal','Ventanal hacia el bosque',55],['notros-hamaca','Hamaca entre los árboles'],['notros-terraza','La cabaña por fuera']]},
+  f:[['notros-tinaja','Tinaja junto a la cabaña'],['notros-living','Living con vista a la tinaja',1],['notros-dormitorio','Dormitorio con cama doble'],['notros-cama','Cama de una plaza con vista a la tinaja'],['notros-cocina','Cocina y comedor'],['notros-comedor','Comedor de madera maciza',1],['notros-mesa','Terraza con mesa'],['notros-ventanal','Ventanal hacia el bosque',1],['notros-hamaca','Hamaca entre los árboles'],['notros-terraza','La cabaña por fuera']]},
  {n:'El Arrayán',r:'Tinaja a leña y terraza frente al bosque.',t:'Frente al bosque, con la tinaja a pasos de la puerta.',l:['Tinaja a leña en la terraza','Terraza amplia con sillones','Dormitorio con cama doble y ventana a los árboles'],
   f:[['arrayan-frente','La cabaña y su terraza en verano'],['arrayan-tinaja','Tinaja en la terraza'],
-     ['arrayan-dormitorio','Dormitorio con cama doble',70],['arrayan-nieve','Un día de nieve'],['arrayan-terraza','La tinaja entre los árboles',60]]}];
+     ['arrayan-dormitorio','Dormitorio con cama doble',1],['arrayan-nieve','Un día de nieve'],['arrayan-terraza','La tinaja entre los árboles',1]]}];
 let tab=0;
 $('tabs').innerHTML=CAB.map((c,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="pan">${c.f.length?`<img src="fotos/${c.f[0][0]}.jpg" alt="">`:'<svg viewBox="0 0 278 150" aria-hidden="true"><use href="#logo"/></svg>'}<b>${c.n}</b><i>${c.r}</i><em>Ver cabaña</em></button>`).join('');
 const tbs=[...$('tabs').children];
 function ficha(i){
   tab=i;const c=CAB[i];tbs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});$('pan').setAttribute('aria-labelledby','tab'+i);
-  $('pan').innerHTML=(c.f.length?`<div><div class="marco"><div class="pista" id="pista" tabindex="0" aria-label="Fotos de ${c.n}">${c.f.map(([a,p,v],k)=>`<button type="button" data-foto="fotos/${a}.jpg" data-pie="${p}" ><img src="fotos/${a}.jpg" alt="${c.n}: ${p}" style="object-position:50% ${v??50}%" ${k>1?'loading="lazy"':''}></button>`).join('')}</div><button type="button" class="flecha" id="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" id="sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="puntos" id="puntos">${c.f.map(()=>'<i></i>').join('')}</div></div><p class="pie" id="pie"></p></div>`
+  $('pan').innerHTML=(c.f.length?`<div><div class="marco"><div class="pista" id="pista" tabindex="0" aria-label="Fotos de ${c.n}">${c.f.map(([a,p,v],k)=>`<button type="button" class="${v?'ver-t':''}" data-foto="fotos/${a}.jpg" data-pie="${p}" ><img src="fotos/${a}.jpg" alt="${c.n}: ${p}" ${k>1?'loading="lazy"':''}></button>`).join('')}</div><button type="button" class="flecha" id="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" id="sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="puntos" id="puntos">${c.f.map(()=>'<i></i>').join('')}</div></div><p class="pie" id="pie"></p></div>`
    :`<div class="sinfoto"><svg viewBox="0 0 278 150" aria-hidden="true"><use href="#logo"/></svg>Fotos muy pronto</div>`)
    +`<div class="info"><h3>${c.n}</h3><p>${c.t}</p>${c.l.length?`<ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<a class="btn" href="#reserva" data-abre data-cab="${c.n}">Ver fechas</a></div>`;
   if(!c.f.length)return;
